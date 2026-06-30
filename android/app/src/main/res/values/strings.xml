@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ThemeChanger</string>
+    <string name="live_wallpaper_label">Theme Studio Live Wallpaper</string>
+    <string name="live_wallpaper_description">Use your own video as a moving wallpaper.</string>
+</resources>

@@ -71,6 +71,31 @@ cd android
 Signing config goes in `android/app/build.gradle` + `~/.gradle/gradle.properties`
 (don't commit the keystore). See the Android docs for generating a keystore.
 
+## Building the APK on Windows — long path limit
+
+The new-architecture C++ codegen (gesture-handler, reanimated, etc.) generates
+object-file paths that can exceed Windows' 260-character `MAX_PATH` limit when
+the project lives at a deep path, causing:
+
+```
+ninja: error: Stat(... RNGestureHandlerDetectorShadowNode.cpp.o): Filename longer than 260 characters
+```
+
+The Kotlin/JS all compile fine — this is purely a filesystem path-length limit.
+Fix it one of these ways:
+
+1. **Enable long paths (admin, one-time):**
+   ```powershell
+   # Run PowerShell as Administrator
+   Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -Value 1
+   git config --system core.longpaths true
+   ```
+   Reboot, then `cd android && ./gradlew assembleDebug`.
+2. **Build from a short path:** copy/clone the repo to e.g. `C:\TC` and build
+   there (no admin needed).
+
+Debug APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ## Troubleshooting
 
 - **Metro cache issues:** `npm start -- --reset-cache`

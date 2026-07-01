@@ -8,7 +8,7 @@ Short record of *why* the stack looks the way it does.
 | Language | **TypeScript** | Type-safe stores/services/native contracts; scales. | Plain JS |
 | Navigation | **React Navigation v7** | De-facto standard, native-stack performance, good theming hook. | react-native-navigation |
 | State | **Zustand** | Tiny, hook-based, no boilerplate; easy `persist` later. | Redux Toolkit (heavier), Context only (re-render issues) |
-| Persistence | **MMKV** (Phase 1) | Fastest KV store on RN; simple Zustand `persist` adapter. | AsyncStorage (slower), SQLite (overkill for KV) |
+| Persistence | **MMKV v4** (implemented) | Fastest KV store on RN; simple Zustand `persist` adapter. v4 is nitro-based (`createMMKV`, requires new architecture). | AsyncStorage (slower), SQLite (overkill for KV) |
 | Animations | **Reanimated 4 + Gesture Handler** | 60fps off the JS thread → smoothness requirement. | Animated API only (limited) |
 | Media | **react-native-video**, **image-picker**, **rnfs** (per phase) | Mature, well-maintained. | Custom native pickers |
 | Styling | **Custom token-based design system** | Full control over "modern" look + trivial light/dark + accent. | UI kit (generic look, fights theming) |
@@ -25,6 +25,19 @@ Short record of *why* the stack looks the way it does.
   an afterthought.
 - **No silent OS changes.** Live wallpaper and default-launcher both require a
   system confirmation dialog by design — the app routes the user there.
+
+## Build gotcha: autolinking needs direct dependencies
+
+RN autolinking only links packages listed as **direct** dependencies in
+`package.json`. Two libraries arrive transitively but their Gradle subprojects
+must be linked, so they were added explicitly:
+
+- `react-native-nitro-modules` — required by `react-native-mmkv` v4.
+- `react-native-worklets` — required by `react-native-reanimated` v4.
+
+If a native build ever says `Project with path ':react-native-X' could not be
+found`, add that package as a direct dependency. See
+[SETUP.md](./SETUP.md#troubleshooting).
 
 ## Revisit later
 

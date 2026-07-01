@@ -67,8 +67,10 @@ boilerplate. Stores:
 | `wallpaperStore` | media library + currently applied wallpapers |
 | `iconStore` | installed apps, icon packs, active pack, per-app overrides |
 
-Persistence (MMKV via Zustand `persist`) is added in the storage phase — see
-[ROADMAP.md](./ROADMAP.md).
+Persistence is **implemented**: stores use Zustand's `persist` middleware backed
+by MMKV (`src/state/storage.ts`), so preferences, the media library, the active
+icon pack, and per-app overrides survive restarts. (The volatile installed-apps
+list is not persisted — it's re-fetched each launch.)
 
 ## Native bridge contract
 

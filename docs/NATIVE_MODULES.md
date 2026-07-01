@@ -1,9 +1,13 @@
 # Native Modules (Android)
 
 Each feature that touches the OS is a small Kotlin native module. JavaScript
-calls them through typed wrappers in `src/native/index.ts`. Until a module is
-built, the wrapper returns a stub that rejects with a readable message, so the
-JS app always runs.
+calls them through typed wrappers in `src/native/index.ts`.
+
+**Status: all four modules are implemented** in package
+`com.themechanger.theme` (`android/app/src/main/java/com/themechanger/theme/`)
+and registered via `ThemePackage`. On non-Android platforms (or in tests) the
+JS wrapper falls back to a stub that rejects with a readable message, so the JS
+app always runs. The phase labels below are historical build order.
 
 > All methods return Promises. Errors must be rejected with a stable `code` and a
 > human-readable message.

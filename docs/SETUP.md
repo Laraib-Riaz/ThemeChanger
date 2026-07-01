@@ -103,4 +103,8 @@ Debug APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
   autolinking changes require a fresh native build.
 - **Reanimated errors:** ensure `react-native-worklets/plugin` is the **last**
   plugin in `babel.config.js`, then reset the Metro cache.
+- **`Project with path ':react-native-X' could not be found`:** the lib is only a
+  transitive dependency, so autolinking skips it. Install it directly
+  (`npm install react-native-X`). Already handled here for
+  `react-native-nitro-modules` (MMKV) and `react-native-worklets` (Reanimated).
 - **Gradle daemon weirdness:** `cd android && ./gradlew --stop` then rebuild.
